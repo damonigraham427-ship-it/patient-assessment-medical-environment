@@ -1,319 +1,298 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Expandable Format, Exam 1 — Patient Assessment – Medical Environment</title>
+<title>Expandable Format, Exam 1</title>
 <style>
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-main { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
-h1 { font-size: 1.4rem; margin: 0.5rem 0 0.5rem; }
-.sub { color: #475569; margin: 0 0 1rem; }
-a.back { color: #1d4ed8; }
-details { background: #fff; border: 2px solid #111827; border-radius: 8px; margin: 0.75rem 0; padding: 0.5rem 1rem 1rem; }
-summary { font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 0.5rem 0; }
-.score { font-weight: 700; margin: 0.25rem 0 0.75rem; }
-.q { border-top: 1px solid #e2e8f0; padding: 0.75rem 0 0.25rem; }
-.q p { margin: 0 0 0.5rem; font-weight: 600; }
-.opt { display: block; width: 100%; text-align: left; padding: 0.55rem 0.8rem; margin: 0.35rem 0; border: 2px solid #94a3b8; border-radius: 8px; background: #fff; font-size: 1rem; cursor: pointer; }
-.opt:hover:not(:disabled) { border-color: #1d4ed8; }
-.opt:disabled { cursor: default; opacity: 0.85; }
-.opt.correct { border-color: #15803d; background: #dcfce7; }
-.opt.wrong { border-color: #b91c1c; background: #fee2e2; }
-.fb { display: none; margin: 0.4rem 0 0.6rem; font-weight: 600; }
-.fb.show { display: block; }
-.fb.ok { color: #15803d; }
-.fb.bad { color: #b91c1c; }
-.reset { padding: 0.5rem 1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; margin-top: 0.5rem; }
+:root{color-scheme:light;--ink:#152339;--muted:#465770;--blue:#154ca1;--border:#b7c6da;--paper:#fff;--bg:#f2f6fc}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:clamp(16px,5vw,40px)}
+header{margin-bottom:1.25rem}h1,h2,h3{line-height:1.22;margin:0 0 .7rem}h1{font-size:clamp(1.75rem,5vw,2.6rem)}h2{font-size:1.4rem}
+p{margin:.55rem 0}progress{display:block;width:100%;accent-color:var(--blue);margin:0 0 .9rem}
+.card{padding:clamp(14px,4vw,26px);background:var(--paper);border:1px solid var(--border);border-radius:14px}
+label{display:block}select,button,input{font:inherit}
+select{width:100%;min-height:46px;color:var(--ink);background:white;border:1px solid var(--border);border-radius:7px;padding:.4rem}
+button{min-height:44px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:white;padding:.55rem .85rem;cursor:pointer}
+button.secondary{background:white;color:var(--blue)}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b45d00;outline-offset:2px}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+fieldset{min-width:0;border:0;margin:0;padding:0}legend{font-size:1.16rem;font-weight:650;margin-bottom:.5rem;padding:0;max-width:100%}
+.option{display:flex;gap:.65rem;align-items:flex-start;margin:.55rem 0;border:1px solid var(--border);padding:.65rem .8rem;border-radius:8px;cursor:pointer;min-height:44px}
+.option:has(input:checked){background:#e9f1ff;border-color:var(--blue)}
+.option input{margin:.32rem 0 0;accent-color:var(--blue);flex:none}
+.match{margin:.8rem 0}.match select{margin-top:.35rem}
+.muted{color:var(--muted)}.tag{font-size:.9rem;font-weight:650;color:var(--blue)}
+#jump{width:auto;max-width:100%}.jump-row{margin-top:1rem}
+.review{border-top:1px solid var(--border);padding:.85rem 0}.review summary{cursor:pointer;font-weight:600}
+footer{font-size:.89rem;margin-top:1.2rem}
+
+.review-nav{margin:.8rem 0 1rem}.review-nav [aria-current=true]{background:var(--blue);color:white}
+.notes-box{margin:.7rem 0;padding:.75rem;background:var(--bg);border-radius:8px}.notes-box .actions{margin-top:.4rem}
+.notes-box input{flex:1 1 12rem;min-width:0;width:100%;min-height:44px;padding:.5rem;color:var(--ink);border:1px solid var(--border);border-radius:8px}
+.notes-box ul:empty,.notes-box [role=status]:empty{display:none}.notes-box li{overflow-wrap:anywhere;margin:.25rem 0}
+.notes-box li button{min-height:34px;padding:.16rem .65rem}#app ol li{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <main>
-<h1>Expandable Format, Exam 1 — Time Quiz</h1>
-<p class="sub">Medical 00 — Exam 1 time quiz, real times. 20 scored steps; all choices are measured video times in seconds.</p>
-
-<details data-tab>
-<summary>PPE and scene size-up</summary>
-<p class="score">Score: <span data-score>0 / 6</span></p>
-
-<div class="q" data-answer="1" data-reveal="6.54 seconds">
-<p>1. How long is PPE?</p>
-<button class="opt">A) 8.84 seconds</button>
-<button class="opt">B) 6.54 seconds</button>
-<button class="opt">C) 10.64 seconds</button>
-<button class="opt">D) 23.82 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="2" data-reveal="6.54 seconds">
-<p>2. How long is scene safe?</p>
-<button class="opt">A) 19.02 seconds</button>
-<button class="opt">B) 8.84 seconds</button>
-<button class="opt">C) 6.54 seconds</button>
-<button class="opt">D) 24.72 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="0" data-reveal="5.44 seconds">
-<p>3. How long is nature of illness?</p>
-<button class="opt">A) 5.44 seconds</button>
-<button class="opt">B) 7.31 seconds</button>
-<button class="opt">C) 9.74 seconds</button>
-<button class="opt">D) 23.82 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="2" data-reveal="5.54 seconds">
-<p>4. How long is number of patients?</p>
-<button class="opt">A) 8.84 seconds</button>
-<button class="opt">B) 19.02 seconds</button>
-<button class="opt">C) 5.54 seconds</button>
-<button class="opt">D) 10.64 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="1" data-reveal="6.01 seconds">
-<p>5. How long is request additional EMS?</p>
-<button class="opt">A) 24.72 seconds</button>
-<button class="opt">B) 6.01 seconds</button>
-<button class="opt">C) 8.84 seconds</button>
-<button class="opt">D) 10.64 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="0" data-reveal="5.71 seconds">
-<p>6. How long is consider spinal stabilization?</p>
-<button class="opt">A) 5.71 seconds</button>
-<button class="opt">B) 9.51 seconds</button>
-<button class="opt">C) 19.02 seconds</button>
-<button class="opt">D) 7.31 seconds</button>
-<p class="fb"></p>
-</div>
-
-<button class="reset" data-reset>Reset</button>
-</details>
-
-<details data-tab>
-<summary>Primary survey and resuscitation</summary>
-<p class="score">Score: <span data-score>0 / 6</span></p>
-
-<div class="q" data-answer="1" data-reveal="7.31 seconds">
-<p>7. How long is general impression?</p>
-<button class="opt">A) 5.44 seconds</button>
-<button class="opt">B) 7.31 seconds</button>
-<button class="opt">C) 23.82 seconds</button>
-<button class="opt">D) 10.64 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="0" data-reveal="24.72 seconds">
-<p>8. How long is responsiveness, AVPU?</p>
-<button class="opt">A) 24.72 seconds</button>
-<button class="opt">B) 33.23 seconds</button>
-<button class="opt">C) 10.64 seconds</button>
-<button class="opt">D) 40.41 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="2" data-reveal="9.51 seconds">
-<p>9. How long is chief complaint?</p>
-<button class="opt">A) 6.54 seconds</button>
-<button class="opt">B) 23.82 seconds</button>
-<button class="opt">C) 9.51 seconds</button>
-<button class="opt">D) 19.02 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="3" data-reveal="33.23 seconds">
-<p>10. How long is airway and breathing?</p>
-<button class="opt">A) 41.51 seconds</button>
-<button class="opt">B) 23.82 seconds</button>
-<button class="opt">C) 56.02 seconds</button>
-<button class="opt">D) 33.23 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="0" data-reveal="23.82 seconds">
-<p>11. How long is circulation?</p>
-<button class="opt">A) 23.82 seconds</button>
-<button class="opt">B) 40.41 seconds</button>
-<button class="opt">C) 10.64 seconds</button>
-<button class="opt">D) 33.23 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="3" data-reveal="9.74 seconds">
-<p>12. How long is priority and transport decision?</p>
-<button class="opt">A) 19.02 seconds</button>
-<button class="opt">B) 6.54 seconds</button>
-<button class="opt">C) 24.72 seconds</button>
-<button class="opt">D) 9.74 seconds</button>
-<p class="fb"></p>
-</div>
-
-<button class="reset" data-reset>Reset</button>
-</details>
-
-<details data-tab>
-<summary>History taking</summary>
-<p class="score">Score: <span data-score>0 / 2</span></p>
-
-<div class="q" data-answer="3" data-reveal="56.02 seconds">
-<p>13. How long is OPQRST?</p>
-<button class="opt">A) 33.23 seconds</button>
-<button class="opt">B) 96.56 seconds</button>
-<button class="opt">C) 40.41 seconds</button>
-<button class="opt">D) 56.02 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="2" data-reveal="38.34 seconds">
-<p>14. How long is SAMPLE?</p>
-<button class="opt">A) 56.02 seconds</button>
-<button class="opt">B) 24.72 seconds</button>
-<button class="opt">C) 38.34 seconds</button>
-<button class="opt">D) 10.64 seconds</button>
-<p class="fb"></p>
-</div>
-
-<button class="reset" data-reset>Reset</button>
-</details>
-
-<details data-tab>
-<summary>Secondary assessment</summary>
-<p class="score">Score: <span data-score>0 / 1</span></p>
-
-<div class="q" data-answer="1" data-reveal="40.41 seconds">
-<p>15. How long is secondary assessment?</p>
-<button class="opt">A) 23.82 seconds</button>
-<button class="opt">B) 40.41 seconds</button>
-<button class="opt">C) 56.02 seconds</button>
-<button class="opt">D) 33.23 seconds</button>
-<p class="fb"></p>
-</div>
-
-<button class="reset" data-reset>Reset</button>
-</details>
-
-<details data-tab>
-<summary>Vital signs</summary>
-<p class="score">Score: <span data-score>0 / 1</span></p>
-
-<div class="q" data-answer="3" data-reveal="168.00 seconds">
-<p>16. How long is vital signs?</p>
-<button class="opt">A) 98.90 seconds</button>
-<button class="opt">B) 57.32 seconds</button>
-<button class="opt">C) 96.56 seconds</button>
-<button class="opt">D) 168.00 seconds</button>
-<p class="fb"></p>
-</div>
-
-<button class="reset" data-reset>Reset</button>
-</details>
-
-<details data-tab>
-<summary>Field impression</summary>
-<p class="score">Score: <span data-score>0 / 1</span></p>
-
-<div class="q" data-answer="0" data-reveal="10.64 seconds">
-<p>17. How long is field impression?</p>
-<button class="opt">A) 10.64 seconds</button>
-<button class="opt">B) 23.82 seconds</button>
-<button class="opt">C) 6.54 seconds</button>
-<button class="opt">D) 19.02 seconds</button>
-<p class="fb"></p>
-</div>
-
-<button class="reset" data-reset>Reset</button>
-</details>
-
-<details data-tab>
-<summary>Interventions</summary>
-<p class="score">Score: <span data-score>0 / 1</span></p>
-
-<div class="q" data-answer="2" data-reveal="57.32 seconds">
-<p>18. How long is interventions?</p>
-<button class="opt">A) 96.56 seconds</button>
-<button class="opt">B) 33.23 seconds</button>
-<button class="opt">C) 57.32 seconds</button>
-<button class="opt">D) 41.51 seconds</button>
-<p class="fb"></p>
-</div>
-
-<button class="reset" data-reset>Reset</button>
-</details>
-
-<details data-tab>
-<summary>Reassessment and verbal report</summary>
-<p class="score">Score: <span data-score>0 / 2</span></p>
-
-<div class="q" data-answer="1" data-reveal="8.84 seconds">
-<p>19. How long is reassessment?</p>
-<button class="opt">A) 6.54 seconds</button>
-<button class="opt">B) 8.84 seconds</button>
-<button class="opt">C) 23.82 seconds</button>
-<button class="opt">D) 10.64 seconds</button>
-<p class="fb"></p>
-</div>
-
-<div class="q" data-answer="3" data-reveal="41.51 seconds">
-<p>20. How long is verbal report?</p>
-<button class="opt">A) 56.02 seconds</button>
-<button class="opt">B) 23.82 seconds</button>
-<button class="opt">C) 33.23 seconds</button>
-<button class="opt">D) 41.51 seconds</button>
-<p class="fb"></p>
-</div>
-
-<button class="reset" data-reset>Reset</button>
-</details>
-
-<p><a class="back" href="index.html">Back to Patient Assessment – Medical Environment</a></p>
+<header><h1>Expandable Format, Exam 1</h1><p class="muted"><a href="index.html">Back to Patient Assessment – Medical Environment</a></p></header>
+<section id="app" class="card" aria-label="Quiz"></section>
+<noscript>This quiz needs JavaScript enabled.</noscript>
+<footer class="muted">Step lengths are the scored-line clip lengths from the Medical 00 video. For study practice only.</footer>
 </main>
+<script id="question-bank" type="application/json">[{"title": "Expandable Format, Exam 1", "questions": [{"n": 1, "prompt": "How long is the PPE step?", "options": ["A. 6.01 seconds", "B. 5.71 seconds", "C. 6.54 seconds", "D. 5.54 seconds"], "keys": [2], "kind": "single", "score": true, "key": "C. 6.54 seconds", "note": ""}, {"n": 2, "prompt": "Which step is the same length as PPE?", "options": ["A. Request additional EMS", "B. Scene safe", "C. Consider spinal stabilization", "D. Number of patients"], "keys": [1], "kind": "single", "score": true, "key": "B. Scene safe", "note": ""}, {"n": 3, "prompt": "How much longer is the number of patients step than the nature of illness step?", "options": ["A. 0.10 seconds", "B. 0.17 seconds", "C. 0.27 seconds", "D. 0.57 seconds"], "keys": [0], "kind": "single", "score": true, "key": "A. 0.10 seconds", "note": ""}, {"n": 4, "prompt": "Which of these scene size-up steps is the shortest?", "options": ["A. Number of patients", "B. Consider spinal stabilization", "C. Request additional EMS", "D. Nature of illness"], "keys": [3], "kind": "single", "score": true, "key": "D. Nature of illness", "note": ""}, {"n": 5, "prompt": "Request additional EMS is 6.01 seconds. How much longer is that than nature of illness?", "options": ["A. 0.30 seconds", "B. 0.47 seconds", "C. 1.01 seconds", "D. 0.57 seconds"], "keys": [3], "kind": "single", "score": true, "key": "D. 0.57 seconds", "note": ""}, {"n": 6, "prompt": "What is the combined length of the PPE clip and the scene safe clip?", "options": ["A. 12.08 seconds", "B. 13.08 seconds", "C. 12.55 seconds", "D. 13.55 seconds"], "keys": [1], "kind": "single", "score": true, "key": "B. 13.08 seconds", "note": ""}, {"n": 7, "prompt": "How long is the general impression step?", "options": ["A. 7.31 seconds", "B. 6.54 seconds", "C. 8.84 seconds", "D. 6.01 seconds"], "keys": [0], "kind": "single", "score": true, "key": "A. 7.31 seconds", "note": ""}, {"n": 8, "prompt": "How much longer is responsiveness, AVPU, than circulation?", "options": ["A. 0.23 seconds", "B. 1.53 seconds", "C. 2.07 seconds", "D. 0.90 seconds"], "keys": [3], "kind": "single", "score": true, "key": "D. 0.90 seconds", "note": ""}, {"n": 9, "prompt": "Which is longer, the chief complaint step or the priority and transport decision step?", "options": ["A. Chief complaint, by 0.23 seconds", "B. They are the same length", "C. Priority and transport decision, by 0.23 seconds", "D. Priority and transport decision, by 1.13 seconds"], "keys": [2], "kind": "single", "score": true, "key": "C. Priority and transport decision, by 0.23 seconds", "note": ""}, {"n": 10, "prompt": "What is the combined length of airway and breathing plus circulation?", "options": ["A. 56.02 seconds", "B. 55.52 seconds", "C. 57.32 seconds", "D. 57.06 seconds"], "keys": [3], "kind": "single", "score": true, "key": "D. 57.06 seconds", "note": ""}, {"n": 11, "prompt": "How long is the circulation step?", "options": ["A. 23.82 seconds", "B. 24.72 seconds", "C. 22.72 seconds", "D. 25.82 seconds"], "keys": [0], "kind": "single", "score": true, "key": "A. 23.82 seconds", "note": ""}, {"n": 12, "prompt": "Which primary survey step is the longest?", "options": ["A. Responsiveness, AVPU", "B. Circulation", "C. Airway and breathing", "D. Chief complaint"], "keys": [2], "kind": "single", "score": true, "key": "C. Airway and breathing", "note": ""}, {"n": 13, "prompt": "How much longer is OPQRST than SAMPLE?", "options": ["A. 16.68 seconds", "B. 17.68 seconds", "C. 18.34 seconds", "D. 17.02 seconds"], "keys": [1], "kind": "single", "score": true, "key": "B. 17.68 seconds", "note": ""}, {"n": 14, "prompt": "Field impression is spoken after SAMPLE. How long is the field impression step?", "options": ["A. 9.51 seconds", "B. 9.74 seconds", "C. 8.84 seconds", "D. 10.64 seconds"], "keys": [3], "kind": "single", "score": true, "key": "D. 10.64 seconds", "note": ""}, {"n": 15, "prompt": "What is the combined length of OPQRST, SAMPLE, and field impression?", "options": ["A. 105.00 seconds", "B. 94.36 seconds", "C. 98.90 seconds", "D. 104.36 seconds"], "keys": [0], "kind": "single", "score": true, "key": "A. 105.00 seconds", "note": ""}, {"n": 16, "prompt": "Which step is closest in length to secondary assessment, which is 40.41 seconds?", "options": ["A. SAMPLE", "B. Airway and breathing", "C. Verbal report", "D. OPQRST"], "keys": [2], "kind": "single", "score": true, "key": "C. Verbal report", "note": ""}, {"n": 17, "prompt": "How long is the vital signs step?", "options": ["A. 166.33 seconds", "B. 168.00 seconds", "C. 166.00 seconds", "D. 168.33 seconds"], "keys": [1], "kind": "single", "score": true, "key": "B. 168.00 seconds", "note": ""}, {"n": 18, "prompt": "Interventions is 57.32 seconds. How much longer is it than OPQRST?", "options": ["A. 1.30 seconds", "B. 0.30 seconds", "C. 1.03 seconds", "D. 2.30 seconds"], "keys": [0], "kind": "single", "score": true, "key": "A. 1.30 seconds", "note": ""}, {"n": 19, "prompt": "How much longer is reassessment than general impression?", "options": ["A. 0.53 seconds", "B. 1.13 seconds", "C. 1.53 seconds", "D. 2.53 seconds"], "keys": [2], "kind": "single", "score": true, "key": "C. 1.53 seconds", "note": ""}, {"n": 20, "prompt": "How much longer is the verbal report than SAMPLE?", "options": ["A. 2.07 seconds", "B. 3.17 seconds", "C. 1.17 seconds", "D. 3.71 seconds"], "keys": [1], "kind": "single", "score": true, "key": "B. 3.17 seconds", "note": ""}]}]</script>
 <script>
-document.querySelectorAll('[data-tab]').forEach(function (tab) {
-  var scoreEl = tab.querySelector('[data-score]');
-  var questions = tab.querySelectorAll('.q');
-  function updateScore() {
-    var right = 0;
-    questions.forEach(function (q) { if (q.dataset.result === 'right') right++; });
-    scoreEl.textContent = right + ' / ' + questions.length;
+"use strict";
+const bank = JSON.parse(document.getElementById("question-bank").textContent);
+const app = document.getElementById("app");const backPage = "index.html";const backBase = "";const backLabel = "Back to Patient Assessment \u2013 Medical Environment";const backLink = document.querySelector("header a");if (backLink) {backLink.textContent = backLabel;backLink.href = backBase + backPage;}
+let chapter = 0, list = [], pos = 0, chosen = {}, attempt = false;
+function el(tag, value, attrs={}) {
+  const node = document.createElement(tag);
+  if (value != null) node.textContent = value;
+  for (const [key,val] of Object.entries(attrs)) node.setAttribute(key,val);
+  return node;
+}
+function control(label, run, style="") {
+  const b=el("button",label,{type:"button",class:style}); b.addEventListener("click",run); return b;
+}
+function heading(title) {
+  const h=el("h2",title,{tabindex:"-1"}); app.append(h); if(attempt)h.focus(); return h;
+}
+
+const params=new URLSearchParams(location.search);
+const requested="0";
+const enabled=requested!==null && /^\d+$/.test(requested) && Boolean(bank[Number(requested)]);
+let activeView="quiz", retryFromReview=false;
+function stateKey(){return "nremt4-review-v1:"+bank[chapter].title;}
+function readReview(){
+  try { const d=JSON.parse(localStorage.getItem(stateKey())); if(d&&d.answers&&d.notes)return d; } catch(e){}
+  return {answers:{},notes:{incorrect:{},correct:{}}};
+}
+function writeReview(update){
+  try { const s=readReview();update(s);localStorage.setItem(stateKey(),JSON.stringify(s));return true; } catch(e){return false;}
+}
+function reviewNav(){
+  const nav=el("nav",null,{class:"actions review-nav","aria-label":"Chapter sections"});
+  for(const [view,label] of [["quiz","Quiz"],["incorrect","Incorrect"],["correct","Correct"],["tier1","Tier 1"]]){
+    const b=control(label,()=>{
+      if(view==="quiz"){
+        if(activeView!=="quiz"){activeView="quiz";if(attempt&&!retryFromReview)render();else{retryFromReview=false;start(bank[chapter].questions);}}
+      } else showReview(view);
+    },"secondary");
+    if(view===activeView)b.setAttribute("aria-current","true");
+    nav.append(b);
   }
-  questions.forEach(function (q) {
-    var answer = parseInt(q.dataset.answer, 10);
-    var fb = q.querySelector('.fb');
-    q.querySelectorAll('.opt').forEach(function (btn, i) {
-      btn.addEventListener('click', function () {
-        q.querySelectorAll('.opt').forEach(function (b) { b.disabled = true; });
-        q.querySelectorAll('.opt')[answer].classList.add('correct');
-        if (i === answer) {
-          q.dataset.result = 'right';
-          fb.textContent = 'Correct. ' + q.dataset.reveal;
-          fb.className = 'fb show ok';
-        } else {
-          btn.classList.add('wrong');
-          q.dataset.result = 'wrong';
-          fb.textContent = 'Incorrect. ' + q.dataset.reveal;
-          fb.className = 'fb show bad';
-        }
-        updateScore();
-      });
+  app.append(nav);
+}
+function notesBox(q,view){
+  const box=el("div",null,{class:"notes-box"});
+  const items=el("ul");
+  const row=el("div",null,{class:"actions"});
+  const input=el("input",null,{id:"study-note-"+q.n,type:"text",placeholder:"Type a word or item you don't know",maxlength:500});
+  const status=el("p",null,{role:"status",class:"muted"});
+  const label=el("label","Words / items to review:",{for:input.id});
+  const get=()=>readReview().notes[view][q.n]||[];
+  const update=arr=>writeReview(s=>{if(arr.length)s.notes[view][q.n]=arr;else delete s.notes[view][q.n];});
+  function renderItems(){
+    items.replaceChildren();
+    get().forEach((item,i)=>{
+      const li=el("li",item+" ");
+      const remove=control("×",()=>{
+        const arr=get().slice();arr.splice(i,1);
+        if(update(arr)){renderItems();input.focus();status.textContent="Removed.";}
+        else status.textContent="Couldn’t save in this browser.";
+      },"secondary");
+      remove.setAttribute("aria-label","Remove "+item);
+      li.append(remove);items.append(li);
     });
-  });
-  tab.querySelector('[data-reset]').addEventListener('click', function () {
-    questions.forEach(function (q) {
-      delete q.dataset.result;
-      var fb = q.querySelector('.fb');
-      fb.textContent = '';
-      fb.className = 'fb';
-      q.querySelectorAll('.opt').forEach(function (b) {
-        b.disabled = false;
-        b.classList.remove('correct', 'wrong');
-      });
+  }
+  function add(){
+    const word=input.value.trim();
+    if(!word)return false;
+    if(!update([...get(),word])){status.textContent="Couldn’t save in this browser.";return false;}
+    input.value="";renderItems();status.textContent="Added to Tier 1.";return true;
+  }
+  row.append(input,control("Add",add,"secondary"),control("Submit",()=>{
+    if(input.value.trim()&&!add())return;
+    status.textContent=get().length?"Saved in Tier 1.":"Add a bullet first.";
+  }));
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add();}});
+  box.append(label,items,row,status);renderItems();return box;
+}
+function showReview(view){
+  activeView=view;app.replaceChildren();
+  const labels={incorrect:"Incorrect",correct:"Correct",tier1:"Tier 1"};
+  heading(bank[chapter].title+" — "+labels[view]);reviewNav();
+  const s=readReview();
+  const qs=bank[chapter].questions;
+  if(view==="tier1"){
+    const total=Object.values(s.notes).flatMap(g=>Object.values(g)).reduce((n,a)=>n+a.length,0);
+    app.append(el("p",total?total+" "+(total===1?"bullet":"bullets"):"No bullets yet. Add notes during the quiz and submit it."));
+    for(const group of ["quiz","incorrect","correct"]){
+      const ol=el("ol");
+      for(const q of qs)for(const note of s.notes[group]?.[q.n]||[])ol.append(el("li",note+" - Q"+q.n));
+      if(ol.children.length)app.append(el("h3",group==="quiz"?"Quiz notes":labels[group]),ol);
+    }
+    return;
+  }
+  const questions=qs.filter(q=>q.score&&s.answers[q.n]?.correct===(view==="correct"));
+  app.append(el("p",questions.length?questions.length+" "+(questions.length===1?"question":"questions")+" · latest submitted answer":view==="incorrect"?"No incorrect answers yet.":"No correct answers yet."));
+  for(const q of questions){
+    const d=el("details",null,{class:"review"});
+    const choices=s.answers[q.n].picked.map(i=>q.options[i]||"").filter(Boolean);
+    d.append(el("summary",q.n+". "+q.prompt),el("p","Your answer: "+(choices.join(" / ")||"Unanswered")),el("p","Study key: "+q.key),notesBox(q,view));
+    if(view==="incorrect")d.append(control("Retry question",()=>{activeView="quiz";retryFromReview=true;start([q]);},"secondary"));
+    app.append(d);
+  }
+}
+
+function home() {
+  app.replaceChildren(); heading("Choose a question set");
+  const sel=el("select",null,{id:"chapter"}); const label=el("label","Chapter",{for:"chapter"});
+  bank.forEach((g,i)=>g&&sel.append(el("option",g.title+" · "+g.questions.length+" questions",{value:i})));
+  sel.value=String(chapter);
+  const actions=el("div",null,{class:"actions"});
+  actions.append(control("Start quiz",()=>{chapter=Number(sel.value);start(bank[chapter].questions);}));
+  app.append(label,sel,actions);
+}
+let checkedAnswers=new Set();
+let draftBullets={}, draftText={};
+function questionBullets(q){
+  const box=el("div",null,{class:"notes-box"});
+  const items=el("ul");
+  const row=el("div",null,{class:"actions"});
+  const input=el("input",null,{id:"tier1-bullet-"+q.n,type:"text",placeholder:"Add a bullet for Tier 1",maxlength:500});
+  input.value=draftText[q.n]||"";
+  input.addEventListener("input",()=>{draftText[q.n]=input.value;});
+  function renderItems(){
+    items.replaceChildren();
+    (draftBullets[q.n]||[]).forEach((word,i)=>{
+      const li=el("li",word+" ");
+      const remove=control("×",()=>{draftBullets[q.n].splice(i,1);renderItems();input.focus();},"secondary");
+      remove.setAttribute("aria-label","Remove "+word);li.append(remove);items.append(li);
     });
-    updateScore();
+  }
+  function add(){
+    const word=input.value.trim();if(!word)return;
+    (draftBullets[q.n]??=[]).push(word);input.value="";draftText[q.n]="";renderItems();input.focus();
+  }
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add();}});
+  row.append(input,control("Add bullet",add,"secondary"));
+  box.append(el("label","Tier 1 notes",{for:input.id}),items,row);renderItems();return box;
+}
+/* Every exam: the "Shuffle questions" button restarts the attempt with a shuffled question order; attempts otherwise start in original order. State is keyed by question number (q.n), so shuffling a copy of the list cannot detach answers, feedback, Tier 1 bullets or review views from their question. */ const SHUFFLE_CHAPTERS=new Set([7,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116]); function shuffledQuestions(questions){const out=questions.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=out[i];out[i]=out[j];out[j]=t;}return out;} function start(questions) {
+  checkedAnswers=new Set();
+  draftBullets={};draftText={};
+  list=questions.slice(); pos=0; chosen={}; attempt=true; render();
+}
+function answered(q) {
+  const values=chosen[q.n]||[];
+  return q.kind==="match"?values.filter(v=>Number.isInteger(v)&&v>=0).length===q.prompts.length:values.length>0;
+}
+function correct(q) {
+  const a=chosen[q.n]||[]; return a.length===q.keys.length && q.keys.every(k=>a.includes(k));
+}
+function render() {
+  app.replaceChildren(); heading(bank[chapter].title);
+  const q=list[pos], counter=el("p",null,{class:"tag","aria-live":"polite"});
+  const prog=el("progress",null,{max:list.length,"aria-label":"Questions answered"});
+  const update=()=>{const n=list.filter(answered).length;counter.textContent="Question "+(pos+1)+" of "+list.length+" · "+n+" answered";prog.value=n;};
+  update(); app.append(counter,prog); app.append(control("Shuffle questions", () => start(shuffledQuestions(list)), "secondary"));
+  const field=el("fieldset");field.append(el("legend",q.n+". "+q.prompt));
+  const instant=enabled&&q.score;
+  const feedback=el("p",null,{role:"status","aria-live":"polite"});
+  const check=control("Check answer",()=>{checkedAnswers.add(q.n);refreshFeedback();feedback.focus();},"secondary");
+  feedback.tabIndex=-1;
+  function refreshFeedback(){
+    const locked=instant&&checkedAnswers.has(q.n);
+    check.disabled=!answered(q);
+    check.hidden=locked;
+    if(!locked)return;
+    for(const input of field.querySelectorAll("input,select"))input.disabled=true;
+    const right=correct(q);
+    feedback.textContent=(right?"Correct.":"Incorrect. Correct answer: "+q.key);
+    feedback.style.cssText="font-weight:650;padding:.7rem;border-radius:8px;color:"+(right?"#14532d;background:#dcfce7":"#881337;background:#ffe4e6");
+  }
+  if(q.kind==="multi")field.append(el("p","Select all that apply.",{class:"muted"}));
+  if(q.note)field.append(el("p","Ungraded. "+q.note,{class:"muted"}));
+  if(q.kind==="match") {
+    const order=[2,4,1,0,3];
+    q.prompts.forEach((p,i)=>{
+      const wrapper=el("label",p,{class:"match"});
+      const select=el("select");
+      select.append(el("option","Choose a device",{value:""}));
+      for(const k of order)select.append(el("option",q.options[k],{value:k}));
+      select.value=(chosen[q.n]||[])[i]??"";
+      select.addEventListener("change",()=>{(chosen[q.n]??=[])[i]=select.value===""?-1:Number(select.value);update();refreshFeedback();});
+      wrapper.append(select);field.append(wrapper);
+    });
+  } else q.options.forEach((o,i)=>{
+    const l=el("label",null,{class:"option"});
+    const input=el("input",null,{type:q.kind==="multi"?"checkbox":"radio",name:"choice",value:i});
+    input.checked=(chosen[q.n]||[]).includes(i);
+    input.addEventListener("change",()=>{
+      chosen[q.n]=q.kind==="multi"?Array.from(field.querySelectorAll("input:checked"),x=>Number(x.value)):[i];
+      update();
+      if(instant&&q.kind!=="multi")checkedAnswers.add(q.n);
+      refreshFeedback();
+    });
+    l.append(input,el("span",o));field.append(l);
   });
-});
+  app.append(field);
+  if(instant){if(q.kind==="multi"||q.kind==="match")app.append(check);app.append(feedback);refreshFeedback();}
+  const row=el("div",null,{class:"actions"});
+  const back=control("Previous",()=>{pos--;render();},"secondary");back.disabled=pos===0;
+  row.append(back);
+  if(pos<list.length-1)row.append(control("Next",()=>{pos++;render();}));
+  row.append(control("Finish quiz",finish,pos===list.length-1?"":"secondary"));
+  const jump=el("select",null,{id:"jump"});
+  list.forEach((question,i)=>jump.append(el("option",String(question.n),{value:i})));
+  jump.value=String(pos);jump.addEventListener("change",()=>{pos=Number(jump.value);render();});
+  const jumpRow=el("div",null,{class:"jump-row"});jumpRow.append(el("label","Go to question",{for:"jump"}),jump);
+  app.append(row,jumpRow);
+}
+function finish() {
+  const pending=list.filter(q=>q.score&&!answered(q)).length;
+  if(pending && !document.getElementById("confirm-finish")){
+    const p=el("div",null,{class:"actions",id:"confirm-finish",role:"group","aria-label":"Confirm finish"}); 
+    p.append(el("p",pending+" scored "+(pending===1?"question is":"questions are")+" unanswered."));
+    const b=control("Submit anyway",results);p.append(b,control("Keep going",()=>{p.remove();app.querySelector("h2").focus();},"secondary"));app.append(p);b.focus();return;
+  }
+  results();
+}
+function results() {
+  app.replaceChildren();
+  const graded=list.filter(q=>q.score), passed=graded.filter(correct), missed=graded.filter(q=>!correct(q));
+  const saved=!enabled||writeReview(s=>{
+    for(const q of graded){if(answered(q))s.answers[q.n]={correct:correct(q),picked:chosen[q.n]};}
+    s.notes.quiz??={};
+    for(const n of new Set([...Object.keys(draftBullets),...Object.keys(draftText)])){
+      const notes=[...(draftBullets[n]||[]),(draftText[n]||"").trim()].filter(Boolean);
+      if(notes.length)s.notes.quiz[n]=[...(s.notes.quiz[n]||[]),...notes];
+    }
+  });
+  if(saved){draftBullets={};draftText={};}
+  heading("Score: "+passed.length+" / "+graded.length+" ("+Math.round(passed.length/graded.length*100)+"%)");
+  if(enabled){if(!saved)app.append(el("p","Review progress couldn’t be saved in this browser.",{role:"status"}));}
+  const unscored=list.length-graded.length;
+  if(unscored)app.append(el("p",unscored+" "+(unscored===1?"question was":"questions were")+" not scored.",{class:"muted"}));
+  const row=el("div",null,{class:"actions"});
+  if(missed.length)row.append(control("Retry missed questions",()=>start(missed)));
+  row.append(control("Restart chapter",()=>start(bank[chapter].questions),"secondary"),enabled?control(backLabel,()=>{location.href=backBase+backPage;},"secondary"):control("Choose another chapter",home,"secondary"));app.append(row);
+  const h=el("h3","Review answers");h.style.marginTop="1.3rem";app.append(h);
+  for(const q of list) {
+    const d=el("details",null,{class:"review"}); const status=!q.score?"Ungraded":correct(q)?"Correct":answered(q)?"Incorrect":"Unanswered";
+    const choices=(chosen[q.n]||[]).map(i=>q.options[i]||"").filter(Boolean);
+    d.append(el("summary",q.n+". "+q.prompt+" · "+status),el("p","Your answer: "+(choices.join(" / ")||"Unanswered")),el("p","Study key: "+q.key));app.append(d);
+  }
+}
+if(enabled){
+  chapter=Number(requested);
+  const requestedView=params.get("view");
+  start(bank[chapter].questions);
+}else location.replace(backBase+backPage);
 </script>
+
 </body>
 </html>
