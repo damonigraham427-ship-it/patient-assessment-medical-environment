@@ -1,20 +1,298 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam 2</title>
 <style>
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-main { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
-h1 { font-size: 1.35rem; margin: 0.5rem 0; }
-a.back { color: #1d4ed8; }
+:root{color-scheme:light;--ink:#152339;--muted:#465770;--blue:#154ca1;--border:#b7c6da;--paper:#fff;--bg:#f2f6fc}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:clamp(16px,5vw,40px)}
+header{margin-bottom:1.25rem}h1,h2,h3{line-height:1.22;margin:0 0 .7rem}h1{font-size:clamp(1.75rem,5vw,2.6rem)}h2{font-size:1.4rem}
+p{margin:.55rem 0}progress{display:block;width:100%;accent-color:var(--blue);margin:0 0 .9rem}
+.card{padding:clamp(14px,4vw,26px);background:var(--paper);border:1px solid var(--border);border-radius:14px}
+label{display:block}select,button,input{font:inherit}
+select{width:100%;min-height:46px;color:var(--ink);background:white;border:1px solid var(--border);border-radius:7px;padding:.4rem}
+button{min-height:44px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:white;padding:.55rem .85rem;cursor:pointer}
+button.secondary{background:white;color:var(--blue)}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b45d00;outline-offset:2px}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+fieldset{min-width:0;border:0;margin:0;padding:0}legend{font-size:1.16rem;font-weight:650;margin-bottom:.5rem;padding:0;max-width:100%}
+.option{display:flex;gap:.65rem;align-items:flex-start;margin:.55rem 0;border:1px solid var(--border);padding:.65rem .8rem;border-radius:8px;cursor:pointer;min-height:44px}
+.option:has(input:checked){background:#e9f1ff;border-color:var(--blue)}
+.option input{margin:.32rem 0 0;accent-color:var(--blue);flex:none}
+.match{margin:.8rem 0}.match select{margin-top:.35rem}
+.muted{color:var(--muted)}.tag{font-size:.9rem;font-weight:650;color:var(--blue)}
+#jump{width:auto;max-width:100%}.jump-row{margin-top:1rem}
+.review{border-top:1px solid var(--border);padding:.85rem 0}.review summary{cursor:pointer;font-weight:600}
+footer{font-size:.89rem;margin-top:1.2rem}
+
+.review-nav{margin:.8rem 0 1rem}.review-nav [aria-current=true]{background:var(--blue);color:white}
+.notes-box{margin:.7rem 0;padding:.75rem;background:var(--bg);border-radius:8px}.notes-box .actions{margin-top:.4rem}
+.notes-box input{flex:1 1 12rem;min-width:0;width:100%;min-height:44px;padding:.5rem;color:var(--ink);border:1px solid var(--border);border-radius:8px}
+.notes-box ul:empty,.notes-box [role=status]:empty{display:none}.notes-box li{overflow-wrap:anywhere;margin:.25rem 0}
+.notes-box li button{min-height:34px;padding:.16rem .65rem}#app ol li{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <main>
-<p><a class="back" href="index.html">Back to Patient Assessment – Medical Environment</a></p>
-<h1>Exam 2</h1>
+<header><h1>Exam 2</h1><p class="muted"><a href="index.html">Back to Patient Assessment – Medical Environment</a></p></header>
+<section id="app" class="card" aria-label="Quiz"></section>
+<noscript>This quiz needs JavaScript enabled.</noscript>
+<footer class="muted">Step lengths are the scored-line clip lengths from the Medical 00 video. For study practice only.</footer>
 </main>
+<script id="question-bank" type="application/json">[{"title": "Exam 2 — Part 1 (7 MCQs)", "questions": [{"n": 1, "prompt": "PPE ON. What is the timestamp?", "options": ["A. 2:27", "B. 1:01", "C. 4:25", "D. 7:00"], "keys": [1], "kind": "single", "score": true, "key": "B. 1:01", "note": ""}, {"n": 2, "prompt": "Address Patient. What is the timestamp?", "options": ["A. 2:38", "B. 5:14", "C. 8:05", "D. 1:28"], "keys": [3], "kind": "single", "score": true, "key": "D. 1:28", "note": ""}, {"n": 3, "prompt": "What is your name. What is the timestamp?", "options": ["A. 1:32", "B. 2:53", "C. 5:30", "D. 8:45"], "keys": [0], "kind": "single", "score": true, "key": "A. 1:32", "note": ""}, {"n": 4, "prompt": "Pulse Ox on finger. What is the timestamp?", "options": ["A. 3:46", "B. 7:29", "C. 2:03", "D. 9:00"], "keys": [2], "kind": "single", "score": true, "key": "C. 2:03", "note": ""}, {"n": 5, "prompt": "Nasal Cannula. What is the timestamp?", "options": ["A. 4:46", "B. 2:16", "C. 7:50", "D. 1:01"], "keys": [1], "kind": "single", "score": true, "key": "B. 2:16", "note": ""}, {"n": 6, "prompt": "check radial pulse/circulation. What is the timestamp?", "options": ["A. 2:27", "B. 4:25", "C. 8:05", "D. 5:14"], "keys": [0], "kind": "single", "score": true, "key": "A. 2:27", "note": ""}, {"n": 7, "prompt": "check skin signs. What is the timestamp?", "options": ["A. 1:01", "B. 5:30", "C. 9:40", "D. 2:38"], "keys": [3], "kind": "single", "score": true, "key": "D. 2:38", "note": ""}]}, {"title": "Exam 2 — Part 2 (7 MCQs)", "questions": [{"n": 8, "prompt": "OPQRST. What is the timestamp?", "options": ["A. 4:37", "B. 7:00", "C. 2:53", "D. 8:45"], "keys": [2], "kind": "single", "score": true, "key": "C. 2:53", "note": ""}, {"n": 9, "prompt": "SAMPLE HISTORY. What is the timestamp?", "options": ["A. 3:46", "B. 1:01", "C. 5:14", "D. 8:05"], "keys": [0], "kind": "single", "score": true, "key": "A. 3:46", "note": ""}, {"n": 10, "prompt": "Field Impression. What is the timestamp?", "options": ["A. 2:03", "B. 7:29", "C. 9:00", "D. 4:25"], "keys": [3], "kind": "single", "score": true, "key": "D. 4:25", "note": ""}, {"n": 11, "prompt": "Palpating chest. What is the timestamp?", "options": ["A. 2:16", "B. 4:37", "C. 7:50", "D. 1:28"], "keys": [1], "kind": "single", "score": true, "key": "B. 4:37", "note": ""}, {"n": 12, "prompt": "Lung sounds. What is the timestamp?", "options": ["A. 2:38", "B. 8:05", "C. 4:46", "D. 5:30"], "keys": [2], "kind": "single", "score": true, "key": "C. 4:46", "note": ""}, {"n": 13, "prompt": "Baseline Vitals. What is the timestamp?", "options": ["A. 5:14", "B. 2:27", "C. 7:29", "D. 9:40"], "keys": [0], "kind": "single", "score": true, "key": "A. 5:14", "note": ""}, {"n": 14, "prompt": "Blood pressure Cup. What is the timestamp?", "options": ["A. 3:46", "B. 8:45", "C. 1:32", "D. 5:30"], "keys": [3], "kind": "single", "score": true, "key": "D. 5:30", "note": ""}]}, {"title": "Exam 2 — Part 3 (7 MCQs)", "questions": [{"n": 15, "prompt": "Recheck the pulse. What is the timestamp?", "options": ["A. 2:53", "B. 7:00", "C. 4:25", "D. 9:00"], "keys": [1], "kind": "single", "score": true, "key": "B. 7:00", "note": ""}, {"n": 16, "prompt": "Respiratory Rate. What is the timestamp?", "options": ["A. 5:14", "B. 2:16", "C. 7:29", "D. 8:45"], "keys": [2], "kind": "single", "score": true, "key": "C. 7:29", "note": ""}, {"n": 17, "prompt": "Updated Pulse Ox. What is the timestamp?", "options": ["A. 7:50", "B. 4:46", "C. 1:01", "D. 9:40"], "keys": [0], "kind": "single", "score": true, "key": "A. 7:50", "note": ""}, {"n": 18, "prompt": "Additional Nitroglycerin. What is the timestamp?", "options": ["A. 3:46", "B. 5:30", "C. 2:27", "D. 8:05"], "keys": [3], "kind": "single", "score": true, "key": "D. 8:05", "note": ""}, {"n": 19, "prompt": "Pills. What is the timestamp?", "options": ["A. 4:25", "B. 8:45", "C. 2:03", "D. 7:00"], "keys": [1], "kind": "single", "score": true, "key": "B. 8:45", "note": ""}, {"n": 20, "prompt": "ALS has Arrived. What is the timestamp?", "options": ["A. 5:14", "B. 2:38", "C. 9:00", "D. 7:29"], "keys": [2], "kind": "single", "score": true, "key": "C. 9:00", "note": ""}, {"n": 21, "prompt": "Give the Report. What is the timestamp?", "options": ["A. 7:50", "B. 4:37", "C. 1:28", "D. 9:40"], "keys": [3], "kind": "single", "score": true, "key": "D. 9:40", "note": ""}]}]</script>
+<script>
+"use strict";
+const bank = JSON.parse(document.getElementById("question-bank").textContent);
+const app = document.getElementById("app");const backPage = "index.html";const backBase = "";const backLabel = "Back to Patient Assessment \u2013 Medical Environment";const backLink = document.querySelector("header a");if (backLink) {backLink.textContent = backLabel;backLink.href = backBase + backPage;}
+let chapter = 0, list = [], pos = 0, chosen = {}, attempt = false;
+function el(tag, value, attrs={}) {
+  const node = document.createElement(tag);
+  if (value != null) node.textContent = value;
+  for (const [key,val] of Object.entries(attrs)) node.setAttribute(key,val);
+  return node;
+}
+function control(label, run, style="") {
+  const b=el("button",label,{type:"button",class:style}); b.addEventListener("click",run); return b;
+}
+function heading(title) {
+  const h=el("h2",title,{tabindex:"-1"}); app.append(h); if(attempt)h.focus(); return h;
+}
+
+const params=new URLSearchParams(location.search);
+const requested="0";
+const enabled=requested!==null && /^\d+$/.test(requested) && Boolean(bank[Number(requested)]);
+let activeView="quiz", retryFromReview=false;
+function stateKey(){return "nremt4-review-v1:"+bank[chapter].title;}
+function readReview(){
+  try { const d=JSON.parse(localStorage.getItem(stateKey())); if(d&&d.answers&&d.notes)return d; } catch(e){}
+  return {answers:{},notes:{incorrect:{},correct:{}}};
+}
+function writeReview(update){
+  try { const s=readReview();update(s);localStorage.setItem(stateKey(),JSON.stringify(s));return true; } catch(e){return false;}
+}
+function reviewNav(){
+  const nav=el("nav",null,{class:"actions review-nav","aria-label":"Chapter sections"});
+  for(const [view,label] of [["quiz","Quiz"],["incorrect","Incorrect"],["correct","Correct"],["tier1","Tier 1"]]){
+    const b=control(label,()=>{
+      if(view==="quiz"){
+        if(activeView!=="quiz"){activeView="quiz";if(attempt&&!retryFromReview)render();else{retryFromReview=false;start(bank[chapter].questions);}}
+      } else showReview(view);
+    },"secondary");
+    if(view===activeView)b.setAttribute("aria-current","true");
+    nav.append(b);
+  }
+  app.append(nav);
+}
+function notesBox(q,view){
+  const box=el("div",null,{class:"notes-box"});
+  const items=el("ul");
+  const row=el("div",null,{class:"actions"});
+  const input=el("input",null,{id:"study-note-"+q.n,type:"text",placeholder:"Type a word or item you don't know",maxlength:500});
+  const status=el("p",null,{role:"status",class:"muted"});
+  const label=el("label","Words / items to review:",{for:input.id});
+  const get=()=>readReview().notes[view][q.n]||[];
+  const update=arr=>writeReview(s=>{if(arr.length)s.notes[view][q.n]=arr;else delete s.notes[view][q.n];});
+  function renderItems(){
+    items.replaceChildren();
+    get().forEach((item,i)=>{
+      const li=el("li",item+" ");
+      const remove=control("×",()=>{
+        const arr=get().slice();arr.splice(i,1);
+        if(update(arr)){renderItems();input.focus();status.textContent="Removed.";}
+        else status.textContent="Couldn’t save in this browser.";
+      },"secondary");
+      remove.setAttribute("aria-label","Remove "+item);
+      li.append(remove);items.append(li);
+    });
+  }
+  function add(){
+    const word=input.value.trim();
+    if(!word)return false;
+    if(!update([...get(),word])){status.textContent="Couldn’t save in this browser.";return false;}
+    input.value="";renderItems();status.textContent="Added to Tier 1.";return true;
+  }
+  row.append(input,control("Add",add,"secondary"),control("Submit",()=>{
+    if(input.value.trim()&&!add())return;
+    status.textContent=get().length?"Saved in Tier 1.":"Add a bullet first.";
+  }));
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add();}});
+  box.append(label,items,row,status);renderItems();return box;
+}
+function showReview(view){
+  activeView=view;app.replaceChildren();
+  const labels={incorrect:"Incorrect",correct:"Correct",tier1:"Tier 1"};
+  heading(bank[chapter].title+" — "+labels[view]);reviewNav();
+  const s=readReview();
+  const qs=bank[chapter].questions;
+  if(view==="tier1"){
+    const total=Object.values(s.notes).flatMap(g=>Object.values(g)).reduce((n,a)=>n+a.length,0);
+    app.append(el("p",total?total+" "+(total===1?"bullet":"bullets"):"No bullets yet. Add notes during the quiz and submit it."));
+    for(const group of ["quiz","incorrect","correct"]){
+      const ol=el("ol");
+      for(const q of qs)for(const note of s.notes[group]?.[q.n]||[])ol.append(el("li",note+" - Q"+q.n));
+      if(ol.children.length)app.append(el("h3",group==="quiz"?"Quiz notes":labels[group]),ol);
+    }
+    return;
+  }
+  const questions=qs.filter(q=>q.score&&s.answers[q.n]?.correct===(view==="correct"));
+  app.append(el("p",questions.length?questions.length+" "+(questions.length===1?"question":"questions")+" · latest submitted answer":view==="incorrect"?"No incorrect answers yet.":"No correct answers yet."));
+  for(const q of questions){
+    const d=el("details",null,{class:"review"});
+    const choices=s.answers[q.n].picked.map(i=>q.options[i]||"").filter(Boolean);
+    d.append(el("summary",q.n+". "+q.prompt),el("p","Your answer: "+(choices.join(" / ")||"Unanswered")),el("p","Study key: "+q.key),notesBox(q,view));
+    if(view==="incorrect")d.append(control("Retry question",()=>{activeView="quiz";retryFromReview=true;start([q]);},"secondary"));
+    app.append(d);
+  }
+}
+
+function home() {
+  app.replaceChildren(); heading("Choose a question set");
+  const sel=el("select",null,{id:"chapter"}); const label=el("label","Chapter",{for:"chapter"});
+  bank.forEach((g,i)=>g&&sel.append(el("option",g.title+" · "+g.questions.length+" questions",{value:i})));
+  sel.value=String(chapter);
+  const actions=el("div",null,{class:"actions"});
+  actions.append(control("Start quiz",()=>{chapter=Number(sel.value);start(bank[chapter].questions);}));
+  app.append(label,sel,actions);
+}
+let checkedAnswers=new Set();
+let draftBullets={}, draftText={};
+function questionBullets(q){
+  const box=el("div",null,{class:"notes-box"});
+  const items=el("ul");
+  const row=el("div",null,{class:"actions"});
+  const input=el("input",null,{id:"tier1-bullet-"+q.n,type:"text",placeholder:"Add a bullet for Tier 1",maxlength:500});
+  input.value=draftText[q.n]||"";
+  input.addEventListener("input",()=>{draftText[q.n]=input.value;});
+  function renderItems(){
+    items.replaceChildren();
+    (draftBullets[q.n]||[]).forEach((word,i)=>{
+      const li=el("li",word+" ");
+      const remove=control("×",()=>{draftBullets[q.n].splice(i,1);renderItems();input.focus();},"secondary");
+      remove.setAttribute("aria-label","Remove "+word);li.append(remove);items.append(li);
+    });
+  }
+  function add(){
+    const word=input.value.trim();if(!word)return;
+    (draftBullets[q.n]??=[]).push(word);input.value="";draftText[q.n]="";renderItems();input.focus();
+  }
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add();}});
+  row.append(input,control("Add bullet",add,"secondary"));
+  box.append(el("label","Tier 1 notes",{for:input.id}),items,row);renderItems();return box;
+}
+/* Every exam: the "Shuffle questions" button restarts the attempt with a shuffled question order; attempts otherwise start in original order. State is keyed by question number (q.n), so shuffling a copy of the list cannot detach answers, feedback, Tier 1 bullets or review views from their question. */ const SHUFFLE_CHAPTERS=new Set([7,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116]); function shuffledQuestions(questions){const out=questions.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=out[i];out[i]=out[j];out[j]=t;}return out;} function start(questions) {
+  checkedAnswers=new Set();
+  draftBullets={};draftText={};
+  list=questions.slice(); pos=0; chosen={}; attempt=true; render();
+}
+function answered(q) {
+  const values=chosen[q.n]||[];
+  return q.kind==="match"?values.filter(v=>Number.isInteger(v)&&v>=0).length===q.prompts.length:values.length>0;
+}
+function correct(q) {
+  const a=chosen[q.n]||[]; return a.length===q.keys.length && q.keys.every(k=>a.includes(k));
+}
+function render() {
+  app.replaceChildren(); heading(bank[chapter].title);
+  const q=list[pos], counter=el("p",null,{class:"tag","aria-live":"polite"});
+  const prog=el("progress",null,{max:list.length,"aria-label":"Questions answered"});
+  const update=()=>{const n=list.filter(answered).length;counter.textContent="Question "+(pos+1)+" of "+list.length+" · "+n+" answered";prog.value=n;};
+  update(); app.append(counter,prog); app.append(control("Shuffle questions", () => start(shuffledQuestions(list)), "secondary"));
+  const field=el("fieldset");field.append(el("legend",q.n+". "+q.prompt));
+  const instant=enabled&&q.score;
+  const feedback=el("p",null,{role:"status","aria-live":"polite"});
+  const check=control("Check answer",()=>{checkedAnswers.add(q.n);refreshFeedback();feedback.focus();},"secondary");
+  feedback.tabIndex=-1;
+  function refreshFeedback(){
+    const locked=instant&&checkedAnswers.has(q.n);
+    check.disabled=!answered(q);
+    check.hidden=locked;
+    if(!locked)return;
+    for(const input of field.querySelectorAll("input,select"))input.disabled=true;
+    const right=correct(q);
+    feedback.textContent=(right?"Correct.":"Incorrect. Correct answer: "+q.key);
+    feedback.style.cssText="font-weight:650;padding:.7rem;border-radius:8px;color:"+(right?"#14532d;background:#dcfce7":"#881337;background:#ffe4e6");
+  }
+  if(q.kind==="multi")field.append(el("p","Select all that apply.",{class:"muted"}));
+  if(q.note)field.append(el("p","Ungraded. "+q.note,{class:"muted"}));
+  if(q.kind==="match") {
+    const order=[2,4,1,0,3];
+    q.prompts.forEach((p,i)=>{
+      const wrapper=el("label",p,{class:"match"});
+      const select=el("select");
+      select.append(el("option","Choose a device",{value:""}));
+      for(const k of order)select.append(el("option",q.options[k],{value:k}));
+      select.value=(chosen[q.n]||[])[i]??"";
+      select.addEventListener("change",()=>{(chosen[q.n]??=[])[i]=select.value===""?-1:Number(select.value);update();refreshFeedback();});
+      wrapper.append(select);field.append(wrapper);
+    });
+  } else q.options.forEach((o,i)=>{
+    const l=el("label",null,{class:"option"});
+    const input=el("input",null,{type:q.kind==="multi"?"checkbox":"radio",name:"choice",value:i});
+    input.checked=(chosen[q.n]||[]).includes(i);
+    input.addEventListener("change",()=>{
+      chosen[q.n]=q.kind==="multi"?Array.from(field.querySelectorAll("input:checked"),x=>Number(x.value)):[i];
+      update();
+      if(instant&&q.kind!=="multi")checkedAnswers.add(q.n);
+      refreshFeedback();
+    });
+    l.append(input,el("span",o));field.append(l);
+  });
+  app.append(field);
+  if(instant){if(q.kind==="multi"||q.kind==="match")app.append(check);app.append(feedback);refreshFeedback();}
+  const row=el("div",null,{class:"actions"});
+  const back=control("Previous",()=>{pos--;render();},"secondary");back.disabled=pos===0;
+  row.append(back);
+  if(pos<list.length-1)row.append(control("Next",()=>{pos++;render();}));
+  row.append(control("Finish quiz",finish,pos===list.length-1?"":"secondary"));
+  const jump=el("select",null,{id:"jump"});
+  list.forEach((question,i)=>jump.append(el("option",String(question.n),{value:i})));
+  jump.value=String(pos);jump.addEventListener("change",()=>{pos=Number(jump.value);render();});
+  const jumpRow=el("div",null,{class:"jump-row"});jumpRow.append(el("label","Go to question",{for:"jump"}),jump);
+  app.append(row,jumpRow);
+}
+function finish() {
+  const pending=list.filter(q=>q.score&&!answered(q)).length;
+  if(pending && !document.getElementById("confirm-finish")){
+    const p=el("div",null,{class:"actions",id:"confirm-finish",role:"group","aria-label":"Confirm finish"}); 
+    p.append(el("p",pending+" scored "+(pending===1?"question is":"questions are")+" unanswered."));
+    const b=control("Submit anyway",results);p.append(b,control("Keep going",()=>{p.remove();app.querySelector("h2").focus();},"secondary"));app.append(p);b.focus();return;
+  }
+  results();
+}
+function results() {
+  app.replaceChildren();
+  const graded=list.filter(q=>q.score), passed=graded.filter(correct), missed=graded.filter(q=>!correct(q));
+  const saved=!enabled||writeReview(s=>{
+    for(const q of graded){if(answered(q))s.answers[q.n]={correct:correct(q),picked:chosen[q.n]};}
+    s.notes.quiz??={};
+    for(const n of new Set([...Object.keys(draftBullets),...Object.keys(draftText)])){
+      const notes=[...(draftBullets[n]||[]),(draftText[n]||"").trim()].filter(Boolean);
+      if(notes.length)s.notes.quiz[n]=[...(s.notes.quiz[n]||[]),...notes];
+    }
+  });
+  if(saved){draftBullets={};draftText={};}
+  heading("Score: "+passed.length+" / "+graded.length+" ("+Math.round(passed.length/graded.length*100)+"%)");
+  if(enabled){if(!saved)app.append(el("p","Review progress couldn’t be saved in this browser.",{role:"status"}));}
+  const unscored=list.length-graded.length;
+  if(unscored)app.append(el("p",unscored+" "+(unscored===1?"question was":"questions were")+" not scored.",{class:"muted"}));
+  const row=el("div",null,{class:"actions"});
+  if(missed.length)row.append(control("Retry missed questions",()=>start(missed)));
+  row.append(control("Restart chapter",()=>start(bank[chapter].questions),"secondary"),enabled?control(backLabel,()=>{location.href=backBase+backPage;},"secondary"):control("Choose another chapter",home,"secondary"));app.append(row);
+  const h=el("h3","Review answers");h.style.marginTop="1.3rem";app.append(h);
+  for(const q of list) {
+    const d=el("details",null,{class:"review"}); const status=!q.score?"Ungraded":correct(q)?"Correct":answered(q)?"Incorrect":"Unanswered";
+    const choices=(chosen[q.n]||[]).map(i=>q.options[i]||"").filter(Boolean);
+    d.append(el("summary",q.n+". "+q.prompt+" · "+status),el("p","Your answer: "+(choices.join(" / ")||"Unanswered")),el("p","Study key: "+q.key));app.append(d);
+  }
+}
+if(enabled){
+  chapter=Number(requested);
+  const requestedView=params.get("view");
+  start(bank[chapter].questions);
+}else location.replace(backBase+backPage);
+</script>
+
 </body>
 </html>
