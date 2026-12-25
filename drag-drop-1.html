@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drag and Drop 1 — Steps and Timestamps</title>
+<title>Drag and Drop 1 — Headings, Steps and Timestamps</title>
 <style>
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
 main { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
@@ -12,19 +12,21 @@ p.intro { color: #475569; margin: 0.25rem 0 1rem; }
 a.back { color: #1d4ed8; }
 .bank { display: flex; flex-wrap: wrap; gap: 0.45rem; background: #fff; border: 2px solid #111827; border-radius: 8px; padding: 0.8rem; margin-bottom: 1.25rem; min-height: 3rem; }
 .chip { padding: 0.45rem 0.7rem; border: 2px solid #64748b; border-radius: 999px; background: #eef2ff; font-weight: 600; cursor: grab; user-select: none; touch-action: none; }
+.chip.head { background: #1e293b; color: #fff; border-color: #1e293b; border-radius: 8px; }
 .chip.val { background: #fef9c3; }
-.chip.selected { border-color: #1d4ed8; background: #bfdbfe; }
+.chip.selected { border-color: #1d4ed8; background: #bfdbfe; color: #0f172a; }
 .chip.placed { cursor: pointer; }
 table { width: 100%; border-collapse: collapse; background: #fff; }
 th, td { border: 1px solid #cbd5e1; padding: 0.4rem; }
 th { text-align: left; background: #f1f5f9; }
 td.num { width: 2rem; text-align: center; font-weight: 700; color: #475569; }
+tr.headrow td { background: #f8fafc; }
 .slot { min-height: 2.4rem; border: 2px dashed #94a3b8; border-radius: 6px; padding: 0.3rem; display: flex; align-items: center; }
 .slot.over { border-color: #1d4ed8; background: #eff6ff; }
 .slot.right { border-style: solid; border-color: #15803d; background: #dcfce7; }
 .slot.wrong { border-style: solid; border-color: #b91c1c; background: #fee2e2; }
 .slot .chip { width: 100%; text-align: center; }
-.actions { display: flex; gap: 0.6rem; margin: 1rem 0; flex-wrap: wrap; }
+.actions { display: flex; gap: 0.6rem; margin: 1rem 0; flex-wrap: wrap; align-items: center; }
 button.act { padding: 0.6rem 1.1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
 button.act.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 .score { font-weight: 700; font-size: 1.05rem; }
@@ -32,8 +34,8 @@ button.act.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 </head>
 <body>
 <main>
-<h1>Drag and Drop 1 — Steps and Timestamps</h1>
-<p class="intro">Medical 00, Patient Assessment Baseline. Put the 20 steps in printed grade-sheet order, and put each step’s start timestamp beside it. Drag a chip into place, or tap a chip and then tap a place. Tap a placed chip to send it back to the bank.</p>
+<h1>Drag and Drop 1 — Headings, Steps and Timestamps</h1>
+<p class="intro">Medical 00, Patient Assessment Baseline. Put the 8 large section headings in order, the 20 steps in printed grade-sheet order under their headings, and each step’s start timestamp beside it. Drag a chip into place, or tap a chip and then tap a place. Tap a placed chip to send it back to the bank.</p>
 <div class="actions">
 <button class="act primary" id="check">Check</button>
 <button class="act" id="reset">Reset and shuffle</button>
@@ -48,18 +50,20 @@ button.act.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 </main>
 <script>
 "use strict";
-var STEPS = [["PPE", "0:58.00"], ["Scene safe", "0:59.50"], ["Nature of illness", "1:07.10"], ["Number of patients", "1:04.00"], ["Request additional EMS", "1:10.00"], ["Consider spinal stabilization", "1:13.50"], ["General impression", "1:16.50"], ["Responsiveness, AVPU", "1:21.80"], ["Chief complaint", "1:44.50"], ["Airway and breathing", "1:52.00"], ["Circulation", "2:23.20"], ["Priority and transport decision", "2:45.00"], ["OPQRST", "2:52.70"], ["SAMPLE", "3:46.70"], ["Secondary assessment", "4:31.60"], ["Vital signs", "5:10.70"], ["Field impression", "4:23.00"], ["Interventions", "7:56.70"], ["Reassessment", "8:52.70"], ["Verbal report", "8:59.50"]];
+var SECTIONS = [["PPE AND SCENE SIZE-UP", [["PPE", "0:58.00"], ["Scene safe", "0:59.50"], ["Nature of illness", "1:07.10"], ["Number of patients", "1:04.00"], ["Request additional EMS", "1:10.00"], ["Consider spinal stabilization", "1:13.50"]]], ["PRIMARY SURVEY/RESUSCITATION", [["General impression", "1:16.50"], ["Responsiveness, AVPU", "1:21.80"], ["Chief complaint", "1:44.50"], ["Airway and breathing", "1:52.00"], ["Circulation", "2:23.20"], ["Priority and transport decision", "2:45.00"]]], ["HISTORY TAKING", [["OPQRST", "2:52.70"], ["SAMPLE", "3:46.70"]]], ["SECONDARY ASSESSMENT", [["Secondary assessment", "4:31.60"]]], ["VITAL SIGNS", [["Vital signs", "5:10.70"]]], ["FIELD IMPRESSION", [["Field impression", "4:23.00"]]], ["INTERVENTIONS", [["Interventions", "7:56.70"]]], ["REASSESSMENT", [["Reassessment", "8:52.70"], ["Verbal report", "8:59.50"]]]];
 var VAL_SUFFIX = "";
 var bank = document.getElementById('bank');
 var rowsEl = document.getElementById('rows');
 var scoreEl = document.getElementById('score');
 var selected = null;
+var FLAT = [];
+SECTIONS.forEach(function(sec){ sec[1].forEach(function(st){ FLAT.push(st); }); });
 
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
 function makeChip(kind, idx, text){
   var c = document.createElement('span');
-  c.className = 'chip' + (kind==='val' ? ' val' : '');
+  c.className = 'chip' + (kind==='val' ? ' val' : kind==='head' ? ' head' : '');
   c.textContent = text;
   c.draggable = true;
   c.dataset.kind = kind;
@@ -85,54 +89,62 @@ function clearMarks(){
   document.querySelectorAll('.slot').forEach(function(s){ s.classList.remove('right','wrong'); });
   scoreEl.textContent = '';
 }
+function makeSlot(kind, key){
+  var slot = document.createElement('div');
+  slot.className = 'slot'; slot.dataset.kind = kind; slot.dataset.key = key;
+  slot.addEventListener('dragover', function(e){ e.preventDefault(); slot.classList.add('over'); });
+  slot.addEventListener('dragleave', function(){ slot.classList.remove('over'); });
+  slot.addEventListener('drop', function(e){
+    e.preventDefault(); slot.classList.remove('over');
+    var parts = (e.dataTransfer.getData('text/plain')||'').split(':');
+    if (parts.length !== 2) return;
+    var chip = document.querySelector('.chip[data-kind="'+parts[0]+'"][data-idx="'+parts[1]+'"]');
+    if (chip && parts[0] === slot.dataset.kind) { placeChip(slot, chip); clearMarks(); }
+  });
+  slot.addEventListener('click', function(){
+    if (selected && selected.dataset.kind === slot.dataset.kind) { placeChip(slot, selected); clearMarks(); }
+  });
+  return slot;
+}
 function build(){
   bank.innerHTML = ''; rowsEl.innerHTML = ''; selected = null; scoreEl.textContent = '';
   var chips = [];
-  STEPS.forEach(function(st, i){ chips.push(makeChip('step', i, st[0])); });
-  STEPS.forEach(function(st, i){ chips.push(makeChip('val', i, st[1] + VAL_SUFFIX)); });
+  SECTIONS.forEach(function(sec, si){ chips.push(makeChip('head', si, sec[0])); });
+  FLAT.forEach(function(st, i){ chips.push(makeChip('step', i, st[0])); });
+  FLAT.forEach(function(st, i){ chips.push(makeChip('val', i, st[1] + VAL_SUFFIX)); });
   shuffle(chips).forEach(function(c){ bank.appendChild(c); });
-  STEPS.forEach(function(st, i){
-    var tr = document.createElement('tr');
-    var tdNum = document.createElement('td'); tdNum.className='num'; tdNum.textContent = i+1;
-    var tdStep = document.createElement('td');
-    var tdVal = document.createElement('td');
-    [['step', tdStep], ['val', tdVal]].forEach(function(pair){
-      var slot = document.createElement('div');
-      slot.className = 'slot'; slot.dataset.kind = pair[0]; slot.dataset.row = i;
-      slot.addEventListener('dragover', function(e){ e.preventDefault(); slot.classList.add('over'); });
-      slot.addEventListener('dragleave', function(){ slot.classList.remove('over'); });
-      slot.addEventListener('drop', function(e){
-        e.preventDefault(); slot.classList.remove('over');
-        var parts = (e.dataTransfer.getData('text/plain')||'').split(':');
-        if (parts.length !== 2) return;
-        var chip = document.querySelector('.chip[data-kind="'+parts[0]+'"][data-idx="'+parts[1]+'"]');
-        if (chip && parts[0] === slot.dataset.kind) { placeChip(slot, chip); clearMarks(); }
-      });
-      slot.addEventListener('click', function(){
-        if (selected && selected.dataset.kind === slot.dataset.kind && !slot.querySelector('.chip')) { placeChip(slot, selected); clearMarks(); }
-        else if (selected && selected.dataset.kind === slot.dataset.kind) { placeChip(slot, selected); clearMarks(); }
-      });
-      pair[1].appendChild(slot);
+  var n = 0;
+  SECTIONS.forEach(function(sec, si){
+    var trH = document.createElement('tr'); trH.className = 'headrow';
+    var tdH = document.createElement('td'); tdH.colSpan = 3;
+    tdH.appendChild(makeSlot('head', si));
+    trH.appendChild(tdH); rowsEl.appendChild(trH);
+    sec[1].forEach(function(st){
+      var rowIdx = n; n++;
+      var tr = document.createElement('tr');
+      var tdNum = document.createElement('td'); tdNum.className='num'; tdNum.textContent = rowIdx+1;
+      var tdStep = document.createElement('td'); tdStep.appendChild(makeSlot('step', rowIdx));
+      var tdVal = document.createElement('td'); tdVal.appendChild(makeSlot('val', rowIdx));
+      tr.appendChild(tdNum); tr.appendChild(tdStep); tr.appendChild(tdVal);
+      rowsEl.appendChild(tr);
     });
-    tr.appendChild(tdNum); tr.appendChild(tdStep); tr.appendChild(tdVal);
-    rowsEl.appendChild(tr);
   });
 }
 document.getElementById('check').addEventListener('click', function(){
-  var stepRight = 0, valRight = 0;
+  var headRight = 0, stepRight = 0, valRight = 0;
   document.querySelectorAll('.slot').forEach(function(slot){
     var chip = slot.querySelector('.chip');
-    var row = Number(slot.dataset.row);
+    var key = Number(slot.dataset.key);
     var ok = false;
     if (chip) {
-      if (slot.dataset.kind === 'step') ok = Number(chip.dataset.idx) === row;
-      else ok = STEPS[Number(chip.dataset.idx)][1] === STEPS[row][1];
+      if (slot.dataset.kind === 'val') ok = FLAT[Number(chip.dataset.idx)][1] === FLAT[key][1];
+      else ok = Number(chip.dataset.idx) === key;
     }
     slot.classList.toggle('right', ok);
     slot.classList.toggle('wrong', !ok);
-    if (ok) { if (slot.dataset.kind==='step') stepRight++; else valRight++; }
+    if (ok) { if (slot.dataset.kind==='head') headRight++; else if (slot.dataset.kind==='step') stepRight++; else valRight++; }
   });
-  scoreEl.textContent = 'Steps: ' + stepRight + ' / 20 · Timestamps: ' + valRight + ' / 20';
+  scoreEl.textContent = 'Headings: ' + headRight + ' / 8 · Steps: ' + stepRight + ' / 20 · Timestamps: ' + valRight + ' / 20';
 });
 document.getElementById('reset').addEventListener('click', build);
 build();
