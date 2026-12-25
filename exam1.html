@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expandable Format, Exam 1 — Patient Assessment – Medical Environment</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+main { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+h1 { font-size: 1.4rem; margin: 0.5rem 0 0.5rem; }
+.sub { color: #475569; margin: 0 0 1rem; }
+a.back { color: #1d4ed8; }
+details { background: #fff; border: 2px solid #111827; border-radius: 8px; margin: 0.75rem 0; padding: 0.5rem 1rem 1rem; }
+summary { font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 0.5rem 0; }
+.score { font-weight: 700; margin: 0.25rem 0 0.75rem; }
+.q { border-top: 1px solid #e2e8f0; padding: 0.75rem 0 0.25rem; }
+.q p { margin: 0 0 0.5rem; font-weight: 600; }
+.opt { display: block; width: 100%; text-align: left; padding: 0.55rem 0.8rem; margin: 0.35rem 0; border: 2px solid #94a3b8; border-radius: 8px; background: #fff; font-size: 1rem; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: #1d4ed8; }
+.opt:disabled { cursor: default; opacity: 0.85; }
+.opt.correct { border-color: #15803d; background: #dcfce7; }
+.opt.wrong { border-color: #b91c1c; background: #fee2e2; }
+.fb { display: none; margin: 0.4rem 0 0.6rem; font-weight: 600; }
+.fb.show { display: block; }
+.fb.ok { color: #15803d; }
+.fb.bad { color: #b91c1c; }
+.reset { padding: 0.5rem 1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Expandable Format, Exam 1</h1>
+<p class="sub">Medical 00, Patient Assessment Baseline. Step-length questions, in seconds.</p>
+
+<details data-tab>
+<summary>PPE and scene size-up</summary>
+<p class="score">Score: <span data-score>0 / 6</span></p>
+
+<div class="q" data-answer="2" data-reveal="PPE: 6.54 seconds">
+<p>1. How long is the PPE step?</p>
+<button class="opt">A) 6.01 seconds</button>
+<button class="opt">B) 5.71 seconds</button>
+<button class="opt">C) 6.54 seconds</button>
+<button class="opt">D) 5.54 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="1" data-reveal="Scene safe: 6.54 seconds, the same as PPE">
+<p>2. Which step is the same length as PPE?</p>
+<button class="opt">A) Request additional EMS</button>
+<button class="opt">B) Scene safe</button>
+<button class="opt">C) Consider spinal stabilization</button>
+<button class="opt">D) Number of patients</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="0" data-reveal="Number of patients: 5.54 seconds. Nature of illness: 5.44 seconds. Difference: 0.10 seconds">
+<p>3. How much longer is the number of patients step than the nature of illness step?</p>
+<button class="opt">A) 0.10 seconds</button>
+<button class="opt">B) 0.17 seconds</button>
+<button class="opt">C) 0.27 seconds</button>
+<button class="opt">D) 0.57 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="3" data-reveal="Nature of illness: 5.44 seconds, the shortest of the four">
+<p>4. Which of these scene size-up steps is the shortest?</p>
+<button class="opt">A) Number of patients</button>
+<button class="opt">B) Consider spinal stabilization</button>
+<button class="opt">C) Request additional EMS</button>
+<button class="opt">D) Nature of illness</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="3" data-reveal="Request additional EMS: 6.01 seconds. Nature of illness: 5.44 seconds. Difference: 0.57 seconds">
+<p>5. Request additional EMS is 6.01 seconds. How much longer is that than nature of illness?</p>
+<button class="opt">A) 0.30 seconds</button>
+<button class="opt">B) 0.47 seconds</button>
+<button class="opt">C) 1.01 seconds</button>
+<button class="opt">D) 0.57 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="1" data-reveal="PPE 6.54 + scene safe 6.54 = 13.08 seconds">
+<p>6. What is the combined length of the PPE clip and the scene safe clip?</p>
+<button class="opt">A) 12.08 seconds</button>
+<button class="opt">B) 13.08 seconds</button>
+<button class="opt">C) 12.55 seconds</button>
+<button class="opt">D) 13.55 seconds</button>
+<p class="fb"></p>
+</div>
+
+<button class="reset" data-reset>Reset</button>
+</details>
+
+<details data-tab>
+<summary>Primary survey and resuscitation</summary>
+<p class="score">Score: <span data-score>0 / 6</span></p>
+
+<div class="q" data-answer="0" data-reveal="General impression: 7.31 seconds">
+<p>7. How long is the general impression step?</p>
+<button class="opt">A) 7.31 seconds</button>
+<button class="opt">B) 6.54 seconds</button>
+<button class="opt">C) 8.84 seconds</button>
+<button class="opt">D) 6.01 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="3" data-reveal="Responsiveness, AVPU: 24.72 seconds. Circulation: 23.82 seconds. Difference: 0.90 seconds">
+<p>8. How much longer is responsiveness, AVPU, than circulation?</p>
+<button class="opt">A) 0.23 seconds</button>
+<button class="opt">B) 1.53 seconds</button>
+<button class="opt">C) 2.07 seconds</button>
+<button class="opt">D) 0.90 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="2" data-reveal="Chief complaint: 9.51 seconds. Priority and transport decision: 9.74 seconds">
+<p>9. Which is longer, the chief complaint step or the priority and transport decision step?</p>
+<button class="opt">A) Chief complaint, by 0.23 seconds</button>
+<button class="opt">B) They are the same length</button>
+<button class="opt">C) Priority and transport decision, by 0.23 seconds</button>
+<button class="opt">D) Priority and transport decision, by 1.13 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="3" data-reveal="Airway and breathing: 33.23 seconds. Circulation: 23.82 seconds">
+<p>10. What is the combined length of airway and breathing plus circulation?</p>
+<button class="opt">A) 56.02 seconds</button>
+<button class="opt">B) 55.52 seconds</button>
+<button class="opt">C) 57.32 seconds</button>
+<button class="opt">D) 57.06 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="0" data-reveal="Circulation: 23.82 seconds">
+<p>11. How long is the circulation step?</p>
+<button class="opt">A) 23.82 seconds</button>
+<button class="opt">B) 24.72 seconds</button>
+<button class="opt">C) 22.72 seconds</button>
+<button class="opt">D) 25.82 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="2" data-reveal="Airway and breathing: 33.23 seconds, the longest primary survey step">
+<p>12. Which primary survey step is the longest?</p>
+<button class="opt">A) Responsiveness, AVPU</button>
+<button class="opt">B) Circulation</button>
+<button class="opt">C) Airway and breathing</button>
+<button class="opt">D) Chief complaint</button>
+<p class="fb"></p>
+</div>
+
+<button class="reset" data-reset>Reset</button>
+</details>
+
+<details data-tab>
+<summary>History taking, OPQRST and SAMPLE</summary>
+<p class="score">Score: <span data-score>0 / 3</span></p>
+
+<div class="q" data-answer="1" data-reveal="OPQRST: 56.02 seconds. SAMPLE: 38.34 seconds. Difference: 17.68 seconds">
+<p>13. How much longer is OPQRST than SAMPLE?</p>
+<button class="opt">A) 16.68 seconds</button>
+<button class="opt">B) 17.68 seconds</button>
+<button class="opt">C) 18.34 seconds</button>
+<button class="opt">D) 17.02 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="3" data-reveal="Field impression: 10.64 seconds">
+<p>14. Field impression is spoken after SAMPLE. How long is the field impression step?</p>
+<button class="opt">A) 9.51 seconds</button>
+<button class="opt">B) 9.74 seconds</button>
+<button class="opt">C) 8.84 seconds</button>
+<button class="opt">D) 10.64 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="0" data-reveal="OPQRST 56.02 + SAMPLE 38.34 + field impression 10.64 = 105.00 seconds">
+<p>15. What is the combined length of OPQRST, SAMPLE, and field impression?</p>
+<button class="opt">A) 105.00 seconds</button>
+<button class="opt">B) 94.36 seconds</button>
+<button class="opt">C) 98.90 seconds</button>
+<button class="opt">D) 104.36 seconds</button>
+<p class="fb"></p>
+</div>
+
+<button class="reset" data-reset>Reset</button>
+</details>
+
+<details data-tab>
+<summary>Secondary assessment</summary>
+<p class="score">Score: <span data-score>0 / 1</span></p>
+
+<div class="q" data-answer="2" data-reveal="Secondary assessment: 40.41 seconds. Verbal report: 41.51 seconds, 1.10 seconds longer. SAMPLE: 38.34 seconds, 2.07 seconds shorter">
+<p>16. Which step is closest in length to secondary assessment, which is 40.41 seconds?</p>
+<button class="opt">A) SAMPLE</button>
+<button class="opt">B) Airway and breathing</button>
+<button class="opt">C) Verbal report</button>
+<button class="opt">D) OPQRST</button>
+<p class="fb"></p>
+</div>
+
+<button class="reset" data-reset>Reset</button>
+</details>
+
+<details data-tab>
+<summary>Vital signs</summary>
+<p class="score">Score: <span data-score>0 / 1</span></p>
+
+<div class="q" data-answer="1" data-reveal="Vital signs: 168.00 seconds">
+<p>17. How long is the vital signs step?</p>
+<button class="opt">A) 166.33 seconds</button>
+<button class="opt">B) 168.00 seconds</button>
+<button class="opt">C) 166.00 seconds</button>
+<button class="opt">D) 168.33 seconds</button>
+<p class="fb"></p>
+</div>
+
+<button class="reset" data-reset>Reset</button>
+</details>
+
+<details data-tab>
+<summary>Interventions</summary>
+<p class="score">Score: <span data-score>0 / 1</span></p>
+
+<div class="q" data-answer="0" data-reveal="Interventions: 57.32 seconds. OPQRST: 56.02 seconds. Difference: 1.30 seconds">
+<p>18. Interventions is 57.32 seconds. How much longer is it than OPQRST?</p>
+<button class="opt">A) 1.30 seconds</button>
+<button class="opt">B) 0.30 seconds</button>
+<button class="opt">C) 1.03 seconds</button>
+<button class="opt">D) 2.30 seconds</button>
+<p class="fb"></p>
+</div>
+
+<button class="reset" data-reset>Reset</button>
+</details>
+
+<details data-tab>
+<summary>Reassessment and verbal report</summary>
+<p class="score">Score: <span data-score>0 / 2</span></p>
+
+<div class="q" data-answer="2" data-reveal="Reassessment: 8.84 seconds. General impression: 7.31 seconds. Difference: 1.53 seconds">
+<p>19. How much longer is reassessment than general impression?</p>
+<button class="opt">A) 0.53 seconds</button>
+<button class="opt">B) 1.13 seconds</button>
+<button class="opt">C) 1.53 seconds</button>
+<button class="opt">D) 2.53 seconds</button>
+<p class="fb"></p>
+</div>
+
+<div class="q" data-answer="1" data-reveal="Verbal report: 41.51 seconds. SAMPLE: 38.34 seconds. Difference: 3.17 seconds">
+<p>20. How much longer is the verbal report than SAMPLE?</p>
+<button class="opt">A) 2.07 seconds</button>
+<button class="opt">B) 3.17 seconds</button>
+<button class="opt">C) 1.17 seconds</button>
+<button class="opt">D) 3.71 seconds</button>
+<p class="fb"></p>
+</div>
+
+<button class="reset" data-reset>Reset</button>
+</details>
+
+<p><a class="back" href="index.html">Back to Patient Assessment – Medical Environment</a></p>
+</main>
+<script>
+document.querySelectorAll('[data-tab]').forEach(function (tab) {
+  var scoreEl = tab.querySelector('[data-score]');
+  var questions = tab.querySelectorAll('.q');
+  function updateScore() {
+    var right = 0;
+    questions.forEach(function (q) { if (q.dataset.result === 'right') right++; });
+    scoreEl.textContent = right + ' / ' + questions.length;
+  }
+  questions.forEach(function (q) {
+    var answer = parseInt(q.dataset.answer, 10);
+    var fb = q.querySelector('.fb');
+    q.querySelectorAll('.opt').forEach(function (btn, i) {
+      btn.addEventListener('click', function () {
+        q.querySelectorAll('.opt').forEach(function (b) { b.disabled = true; });
+        q.querySelectorAll('.opt')[answer].classList.add('correct');
+        if (i === answer) {
+          q.dataset.result = 'right';
+          fb.textContent = 'Correct. ' + q.dataset.reveal;
+          fb.className = 'fb show ok';
+        } else {
+          btn.classList.add('wrong');
+          q.dataset.result = 'wrong';
+          fb.textContent = 'Incorrect. ' + q.dataset.reveal;
+          fb.className = 'fb show bad';
+        }
+        updateScore();
+      });
+    });
+  });
+  tab.querySelector('[data-reset]').addEventListener('click', function () {
+    questions.forEach(function (q) {
+      delete q.dataset.result;
+      var fb = q.querySelector('.fb');
+      fb.textContent = '';
+      fb.className = 'fb';
+      q.querySelectorAll('.opt').forEach(function (b) {
+        b.disabled = false;
+        b.classList.remove('correct', 'wrong');
+      });
+    });
+    updateScore();
+  });
+});
+</script>
+</body>
+</html>
